@@ -48,7 +48,7 @@ h1{font-size:clamp(46px,7vw,88px)}h1 em{display:block;font-style:italic;color:va
 .scr{height:540px;display:flex;flex-direction:column;background:var(--b);color:var(--f);font-size:13px;line-height:1.45}
 .ph{position:relative;flex:none;height:var(--h);color:#fff;background:#141210}
 .ph img{position:absolute;inset:0;width:100%;height:calc(100% - 2px);object-fit:cover;object-position:var(--pos,center)}
-.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(#0006,#0000 30%,#0000 45%,#000b)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(#0006,#0000 30%,#0000 45%,#000b calc(100% - 3px),var(--b) calc(100% - 3px))}
 .top{position:absolute;z-index:1;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 .top i{width:18px;height:7px;border-block:1.5px solid currentColor}
 .scr h3{position:absolute;z-index:1;left:18px;right:18px;bottom:16px;font:500 27px/1.12 var(--serif)}
