@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Сайт для вашего бизнеса</title>
 <meta name="claude:search" content="Страница с предложением сделать сайт для бизнеса, на русском и узбекском. Посетитель листает примеры сайтов по сферам в макетах телефонов и копирует готовую заявку для директа. Чёрный и слоновая кость с акцентом цвета шампанского, крупная антиква, фотографии в примерах.">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:wght@500;600&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:wght@500;600&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* layout: тёмная обложка с двумя телефонами, лента примеров, цены и блоки на тонких линиях */
 :root{color-scheme:light;--night:#0e0e0f;--night2:#171716;--ivory:#f4f1ea;--paper:#fbf9f5;--ink:#141413;--mute:#6f6b62;--gold:#c6a76b;--goldink:#84682f;--line:#1414131f;
@@ -144,6 +144,9 @@ footer{padding-bottom:104px}}
 .conds{margin-top:22px}.conds .note{margin-top:8px}
 @media(min-width:821px){.crmr{display:grid;grid-template-columns:repeat(2,1fr);gap:36px}.crmr a{justify-content:center}}
 @media(max-width:599px){.crmr{display:grid;gap:16px}.crmr a{justify-content:center}}
+h2.hand{display:table;position:relative;font:600 62px/1.1 "Caveat",cursive;padding:20px 40px 22px;margin-left:-14px;transform:rotate(-2deg)}
+h2.hand::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' preserveAspectRatio='none'%3E%3Cpath d='M214 14C150 2 62 8 26 36C-6 64 22 100 96 110C176 120 276 102 291 66C304 34 250 9 176 9C140 9 112 13 92 21' fill='none' stroke='%23b0904f' stroke-width='2.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
+@media(max-width:599px){h2.hand{font-size:48px;padding:16px 28px 18px;margin-left:-6px}}
 </style>
 </head>
 <body>
@@ -180,7 +183,7 @@ footer{padding-bottom:104px}}
 <div class="packs" id="packs"></div>
 <div class="crm"><h3 data-t="crmh"></h3><p data-t="crmp"></p><div class="ways" id="ways"></div><div class="crmr"><b data-t="crms"></b><a href="https://t.me/playerskywalker" target="_blank" rel="noopener" data-t="crmb"></a></div></div><div class="conds" id="conds"></div></div></section>
 
-<section class="why" id="about"><div class="w"><h2 data-t="ah"></h2>
+<section class="why" id="about"><div class="w"><h2 class="hand" data-t="ah"></h2>
 <div class="me"><div><p class="who" data-t="name"></p><p data-t="role"></p><div class="links"><a href="https://t.me/playerskywalker" target="_blank" rel="noopener">Telegram: @playerskywalker</a><a href="https://instagram.com/lil_umv" target="_blank" rel="noopener">Instagram: @lil_umv</a></div></div>
 <div><p data-t="a1">За 4+ года запускал банковские сервисы, интернет-магазины и приложения.</p><p data-t="a2">Делаю не только сайты: мобильные приложения, Telegram-боты, админ-панели, личные кабинеты и системы учёта на Airtable и Softr или с нуля.</p><p data-t="a3">Сначала показываю макет, потом запускаю. Объясняю простыми словами на узбекском, русском и английском.</p></div></div></div></section>
 
@@ -209,7 +212,7 @@ a1:"За 4+ года запускал банковские сервисы, ин�
 a2:"Делаю не только сайты: мобильные приложения, Telegram-боты, админ-панели, личные кабинеты и системы учёта на Airtable и Softr или с нуля.",
 a3:"Сначала показываю макет, потом запускаю. Объясняю простыми словами на узбекском, русском и английском.",brand:"Сайты и приложения для бизнеса",h1:"Вас ищут в интернете. <em>Пусть найдут.</em>",lead:"Делаю сайты для клиник, салонов, кондитерских и мастерских. Цены, адрес и запись на одном экране телефона.",want:"Хочу такой сайт",
 exh:"Пять примеров",exs:"У каждого дела свой сайт: запись на время, каталог, расчёт или статус ремонта. Названия и цены выдуманы.",
-why:"Instagram есть. Зачем сайт?",noh:"Только Instagram",yesh:"С сайтом",how:"Как работаем",oh:"Сделаем ваш?",op:"Заполните два поля, скопируйте сообщение и отправьте мне в Telegram или директ.",biz:"Название бизнеса",kindl:"Сфера",other:"Другое",copy:"Скопировать сообщение",ok:"Скопировано. Вставьте в Telegram или директ.",no:"Не скопировалось. Выделите текст и скопируйте вручную.",msg:(n,k)=>`Здравствуйте! Хочу сайт. Бизнес: ${n}, сфера: ${k}.`,foot:"Сайты и приложения для бизнеса · на русском, узбекском и английском",
+why:"Instagram есть. Зачем сайт?",noh:"Только Instagram",yesh:"С сайтом",how:"Как работаем?",oh:"Сделаем ваш?",op:"Заполните два поля, скопируйте сообщение и отправьте мне в Telegram или директ.",biz:"Название бизнеса",kindl:"Сфера",other:"Другое",copy:"Скопировать сообщение",ok:"Скопировано. Вставьте в Telegram или директ.",no:"Не скопировалось. Выделите текст и скопируйте вручную.",msg:(n,k)=>`Здравствуйте! Хочу сайт. Бизнес: ${n}, сфера: ${k}.`,foot:"Сайты и приложения для бизнеса · на русском, узбекском и английском",
 nol:["Цену спрашивают в директе и ждут ответа","Адрес и часы теряются среди постов","В поиске по услуге вас трудно найти"],
 yesl:["Цены видны сразу","Адрес, часы и кнопка звонка всегда наверху","Есть страница, которую находит поиск"],
 path:[["Разговор","Вы рассказываете о деле и присылаете фото и цены."],["Макет","Показываю, как будет выглядеть, и правлю по замечаниям."],["Запуск","Даю ссылку для Instagram и карт."]],
@@ -222,14 +225,14 @@ a1:"4+ yil ichida bank xizmatlari, internet-do‘konlar va ilovalarni ishga tush
 a2:"Faqat sayt emas: mobil ilovalar, Telegram-botlar, admin panellar, shaxsiy kabinetlar va hisob tizimlarini ham qilaman — Airtable va Softr’da yoki noldan.",
 a3:"Avval maketni ko‘rsataman, keyin ishga tushiraman. O‘zbek, rus va ingliz tillarida sodda qilib tushuntiraman.",brand:"Biznes uchun saytlar va ilovalar",h1:"Sizni internetdan qidirishyapti. <em>Topishsin.</em>",lead:"Klinika, salon, qandolatxona va ustaxonalar uchun saytlar yasayman. Narx, manzil va yozilish telefonning bitta ekranida.",want:"Shunday sayt kerak",
 exh:"Beshta namuna",exs:"Har bir ishga o‘z sayti: vaqtga yozilish, katalog, hisob-kitob yoki ta’mir holati. Nomlar va narxlar o‘ylab topilgan.",
-why:"Instagram bor. Sayt nega kerak?",noh:"Faqat Instagram",yesh:"Sayt bilan",how:"Qanday ishlaymiz",oh:"Siznikini yasaymizmi?",op:"Ikki maydonni to‘ldiring, xabarni nusxalang va menga Telegram yoki direktda yuboring.",biz:"Biznes nomi",kindl:"Soha",other:"Boshqa",copy:"Xabarni nusxalash",ok:"Nusxalandi. Telegram yoki direktga joylang.",no:"Nusxalanmadi. Matnni belgilab, qo‘lda nusxalang.",msg:(n,k)=>`Assalomu alaykum! Sayt kerak. Biznes: ${n}, soha: ${k}.`,foot:"Biznes uchun saytlar va ilovalar · rus, o‘zbek va ingliz tillarida",
+why:"Instagram bor. Sayt nega kerak?",noh:"Faqat Instagram",yesh:"Sayt bilan",how:"Qanday ishlaymiz?",oh:"Siznikini yasaymizmi?",op:"Ikki maydonni to‘ldiring, xabarni nusxalang va menga Telegram yoki direktda yuboring.",biz:"Biznes nomi",kindl:"Soha",other:"Boshqa",copy:"Xabarni nusxalash",ok:"Nusxalandi. Telegram yoki direktga joylang.",no:"Nusxalanmadi. Matnni belgilab, qo‘lda nusxalang.",msg:(n,k)=>`Assalomu alaykum! Sayt kerak. Biznes: ${n}, soha: ${k}.`,foot:"Biznes uchun saytlar va ilovalar · rus, o‘zbek va ingliz tillarida",
 nol:["Narxni direktda so‘rab, javob kutishadi","Manzil va ish vaqti postlar orasida yo‘qoladi","Xizmat bo‘yicha qidiruvda topish qiyin"],
 yesl:["Narxlar darhol ko‘rinadi","Manzil, ish vaqti va qo‘ng‘iroq tugmasi doim tepada","Qidiruv topadigan sahifa bor"],
 path:[["Suhbat","Ishingiz haqida aytasiz, rasm va narxlarni yuborasiz."],["Maket","Qanday ko‘rinishini ko‘rsataman va fikringizga qarab tuzataman."],["Ishga tushirish","Instagram va xaritalar uchun havola beraman."]],
 q:["yaqin stomatologiya","buyurtma tort Toshkent","buyurtma oshxona narxi","bugunga manikyur"]},
 en:{sw:"Русский",brand:"Websites and apps for business",h1:"People search for you online. <em>Let them find you.</em>",lead:"I build websites for clinics, salons, bakeries and workshops. Prices, address and booking on one phone screen.",want:"I want a site like this",
 exh:"Five examples",exs:"Each business gets its own site: time booking, catalogue, estimate or repair status. Names and prices are made up.",
-why:"You have Instagram. Why a website?",noh:"Instagram only",yesh:"With a website",how:"How we work",oh:"Shall we build yours?",op:"Fill in two fields, copy the message and send it to me on Telegram or Instagram.",biz:"Business name",kindl:"Field",other:"Other",copy:"Copy message",ok:"Copied. Paste it into Telegram or Instagram.",no:"Could not copy. Select the text and copy it yourself.",msg:(n,k)=>`Hello! I want a website. Business: ${n}, field: ${k}.`,foot:"Websites and apps for business · in Russian, Uzbek and English",
+why:"You have Instagram. Why a website?",noh:"Instagram only",yesh:"With a website",how:"How do we work?",oh:"Shall we build yours?",op:"Fill in two fields, copy the message and send it to me on Telegram or Instagram.",biz:"Business name",kindl:"Field",other:"Other",copy:"Copy message",ok:"Copied. Paste it into Telegram or Instagram.",no:"Could not copy. Select the text and copy it yourself.",msg:(n,k)=>`Hello! I want a website. Business: ${n}, field: ${k}.`,foot:"Websites and apps for business · in Russian, Uzbek and English",
 nol:["People ask the price in messages and wait","Address and hours get lost among posts","Hard to find when searching for the service"],
 yesl:["Prices are visible at once","Address, hours and a call button are always on top","A page that search engines can find"],
 path:[["Talk","You tell me about the business and send photos and prices."],["Mock-up","I show how it will look and change it after your comments."],["Launch","You get a link for Instagram and maps."]],
