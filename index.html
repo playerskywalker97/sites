@@ -60,7 +60,7 @@ section{padding:120px 0}
 .sub{color:var(--mute);max-width:34em}
 .show{padding:88px 0 80px;overflow:hidden}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
-.tabs button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:10px 18px;font:400 14px var(--body);cursor:pointer;transition:background .25s,color .25s}
+.tabs button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:10px 18px;font:400 14px var(--body);cursor:pointer;}
 .tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .reel{position:relative;margin-top:36px;touch-action:pan-y;user-select:none;outline:none}
 .reel:focus-visible{outline:2px solid var(--goldink);outline-offset:6px}
@@ -271,7 +271,7 @@ let cur=0,pos=[],auto=null,x0=null,dragged=false;
 function show(){const f=[...document.querySelectorAll("#reel figure")],n=f.length,u=LANGS.indexOf(l),W=$("#reel").clientWidth;
 const k=Math.max(.6,Math.min(1,(innerHeight-(innerWidth<1024?300:230))/556,(W-72)/272)),gap=W<600?250*k:Math.min(300*k,W*.3);
 $("#reel").style.height=556*k+"px";
-f.forEach((e,i)=>{const d=((i-cur+n+2)%n)-2,m=Math.abs(d),sc=k*(1-.12*m),jump=pos[i]!==undefined&&Math.abs(d-pos[i])>2;
+f.forEach((e,i)=>{const d=((i-cur+n+2)%n)-2,m=Math.abs(d),sc=k*(1-.12*m),jump=pos[i]===undefined||Math.abs(d-pos[i])>2;
 e.classList.toggle("jump",jump);e.classList.toggle("on",!d);e.style.zIndex=9-m;e.setAttribute("aria-hidden",d?"true":"false");
 e.style.transform=`translate(${d*gap}px,${(k-sc)*278}px) scale(${sc})`;pos[i]=d});
 document.querySelectorAll("#tabs button").forEach((b,i)=>b.setAttribute("aria-selected",i===cur));
