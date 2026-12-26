@@ -135,6 +135,12 @@ footer{padding-bottom:104px}}
 .note{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;color:var(--goldink)}
 .note i{flex:none;width:21px;height:21px;margin-top:3px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;font:italic 600 14px/1 var(--serif)}
 .note em{font:500 21px/1.3 "Caveat",cursive;font-style:normal}
+#kind{display:none}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 26px}
+.kinds button{border:1px solid #ffffff38;background:none;color:#f2efe8;border-radius:99px;padding:11px 18px;font:400 15px var(--body);cursor:pointer}
+.kinds button:hover{border-color:#c5a76a}
+.kinds button[aria-pressed=true]{background:#c5a76a;border-color:#c5a76a;color:#14140f;font-weight:600}
+.kinds button:focus-visible{outline:2px solid #c5a76a;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -180,7 +186,7 @@ footer{padding-bottom:104px}}
 <div><h2 data-t="oh"></h2><p data-t="op"></p><div class="links"><a href="https://t.me/playerskywalker" target="_blank" rel="noopener">Telegram: @playerskywalker</a><a href="https://instagram.com/lil_umv" target="_blank" rel="noopener">Instagram: @lil_umv</a></div></div>
 <form id="form">
 <label for="biz"><span data-t="biz"></span><input id="biz" required></label>
-<label for="kind"><span data-t="kindl"></span><select id="kind"></select></label>
+<label for="kind"><span data-t="kindl"></span><select id="kind"></select><div class="kinds" id="kinds" role="group"></div></label>
 <button class="btn" data-t="copy"></button>
 <div id="msg"></div>
 <div id="st" role="status"></div>
@@ -254,6 +260,7 @@ h:u=>ph("car",250,"Tez Servis",["Видно, как идёт ремонт","Mash
 `<div class="pad"><div>`+[["Приняли","Qabul qilindi","Received",1],["Диагностика","Diagnostika","Diagnostics",1],["Замена масла","Moy almashtirish","Oil change",1],["Готово к выдаче","Tayyor","Ready for pickup",0]].map(x=>`<div class="check"><span class="dot ${x[3]?"ok":""}">${x[3]?"✓":""}</span>${x[u]}</div>`).join("")+
 `</div><div class="act">${["Записать машину","Mashinani yozdirish","Book your car"][u]}</div></div>`}];
 
+function chips(){const k=$("#kind");$("#kinds").innerHTML=[...k.options].map((o,i)=>`<button type="button" aria-pressed="${i===k.selectedIndex}">${o.text}</button>`).join("")}
 const LANGS=["ru","uz","en"];let l="ru",hi=2,qi=0;const $=s=>document.querySelector(s),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const screen=d=>{const[b,f,a,bt]=d.c;return `<div class="scr" style="--b:${b};--f:${f};--a:${a};--bt:${bt}">${d.h(LANGS.indexOf(l))}</div>`};
 function render(){const t=T[l],u=LANGS.indexOf(l);document.documentElement.lang=l;
@@ -267,6 +274,7 @@ $("#packs").innerHTML=t.packs.map((p,i)=>`<div class="pack ${i?"big":""}"><h3>${
 $("#ways").innerHTML=t.ways.map(w=>`<div><b>${w[0]}</b><span>${w[1]}</span>${w[2]?`<p class="note"><i>i</i><em>${w[2]}</em></p>`:""}</div>`).join("");
 $("#path").innerHTML=t.path.map(x=>`<div><b>${x[0]}</b><p>${x[1]}</p></div>`).join("");
 const k=$("#kind").selectedIndex;$("#kind").innerHTML=[...D.map(d=>d.k[u]),t.other].map(x=>`<option>${x}</option>`).join("");$("#kind").selectedIndex=Math.max(k,0);
+chips();
 $("#msg").style.display="none";$("#st").textContent=""}
 function duo(){$("#hero").innerHTML=screen(D[hi]);$("#hero2").innerHTML=screen(D[(hi+1)%D.length])}
 function turn(){const e=[...document.querySelectorAll(".duo .scr")];e.forEach(x=>x.style.opacity=0);setTimeout(()=>{hi=(hi+1)%D.length;duo()},500)}
@@ -291,6 +299,7 @@ $("#reel").onpointercancel=()=>x0=null;
 $("#reel").onkeydown=e=>{if(e.key==="ArrowLeft")pick(cur-1);if(e.key==="ArrowRight")pick(cur+1)};
 addEventListener("resize",show);
 if(!still)new IntersectionObserver(([en])=>{if(auto===0)return;clearInterval(auto);auto=en.isIntersecting?setInterval(()=>go(cur+1),4000):null},{threshold:.5}).observe($("#reel"));
+$("#kinds").onclick=e=>{const i=[...$("#kinds").children].indexOf(e.target);if(i<0)return;$("#kind").selectedIndex=i;chips();$("#kinds").children[i].focus()};
 $("#lang").onclick=()=>{l=LANGS[(LANGS.indexOf(l)+1)%LANGS.length];render()};
 $("#form").onsubmit=async e=>{e.preventDefault();const m=T[l].msg($("#biz").value,$("#kind").value);$("#msg").textContent=m;$("#msg").style.display="block";
 try{await navigator.clipboard.writeText(m);$("#st").textContent=T[l].ok}catch{$("#st").textContent=T[l].no}};
