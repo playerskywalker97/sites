@@ -301,8 +301,10 @@ $("#msg").style.display="none";$("#st").textContent=""}
 function duo(){$("#hero").innerHTML=screen(D[hi]);$("#hero2").innerHTML=screen(D[(hi+1)%D.length])}
 function turn(){const e=[...document.querySelectorAll(".duo .scr")];e.forEach(x=>x.style.opacity=0);setTimeout(()=>{hi=(hi+1)%D.length;duo()},500)}
 let cur=0,pos=[],auto=null,x0=null,dragged=false;
-function show(){const f=[...document.querySelectorAll("#reel figure")],n=f.length,u=LANGS.indexOf(l),W=$("#reel").clientWidth;
-const k=Math.max(.6,Math.min(1,(innerHeight-(innerWidth<1024?300:230))/556,(W-72)/272)),gap=W<600?250*k:Math.min(300*k,W*.3);
+const probe=document.createElement("div");probe.style.cssText="position:absolute;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none";document.body.append(probe);
+const view=()=>innerWidth+"x"+(probe.offsetHeight||innerHeight);let seen="";
+function show(){seen=view();const f=[...document.querySelectorAll("#reel figure")],n=f.length,u=LANGS.indexOf(l),W=$("#reel").clientWidth;
+const k=Math.max(.6,Math.min(1,((probe.offsetHeight||innerHeight)-(innerWidth<1024?300:230))/556,(W-72)/272)),gap=W<600?250*k:Math.min(300*k,W*.3);
 $("#reel").style.height=556*k+"px";
 f.forEach((e,i)=>{const d=((i-cur+n+2)%n)-2,m=Math.abs(d),sc=k*(1-.12*m),jump=pos[i]===undefined||Math.abs(d-pos[i])>2;
 e.classList.toggle("jump",jump);e.classList.toggle("on",!d);e.style.zIndex=9-m;e.setAttribute("aria-hidden",d?"true":"false");
@@ -319,7 +321,7 @@ $("#reel").onpointerdown=e=>{x0=e.clientX;dragged=false;stop()};
 $("#reel").onpointerup=e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40){dragged=true;pick(cur+(d<0?1:-1))}};
 $("#reel").onpointercancel=()=>x0=null;
 $("#reel").onkeydown=e=>{if(e.key==="ArrowLeft")pick(cur-1);if(e.key==="ArrowRight")pick(cur+1)};
-addEventListener("resize",show);
+addEventListener("resize",()=>{if(view()!==seen)show()});
 if(!still)new IntersectionObserver(([en])=>{if(auto===0)return;clearInterval(auto);auto=en.isIntersecting?setInterval(()=>go(cur+1),4000):null},{threshold:.5}).observe($("#reel"));
 $("#kinds").onclick=e=>{const i=[...$("#kinds").children].indexOf(e.target);if(i<0)return;$("#kind").selectedIndex=i;chips();$("#kinds").children[i].focus()};
 $("#lang").onclick=()=>{l=LANGS[(LANGS.indexOf(l)+1)%LANGS.length];render()};
