@@ -165,6 +165,8 @@ h2.hand::after{content:"";position:absolute;inset:0;background:url("data:image/s
 .crm summary::after{content:"+";flex:none;font:500 36px/1 var(--serif);color:var(--goldink)}.crm[open] summary::after{content:"−"}
 .crm[open] summary{margin-bottom:6px}
 button,a,summary{touch-action:manipulation}
+.sticky{transition:opacity .3s,visibility .3s}
+.sticky.away{opacity:0;visibility:hidden}
 </style>
 </head>
 <body>
@@ -330,6 +332,7 @@ $("#form").onsubmit=async e=>{e.preventDefault();const m=T[l].msg($("#biz").valu
 window.open("https://t.me/playerskywalker?text="+encodeURIComponent(m),"_blank","noopener");
 try{await navigator.clipboard.writeText(m);$("#st").textContent=T[l].ok}catch{$("#st").textContent=T[l].no}};
 hi=0;render();if(!still)setInterval(turn,4500);
+new IntersectionObserver(([en])=>$(".sticky").classList.toggle("away",en.isIntersecting),{rootMargin:"0px 0px -25% 0px"}).observe($("#order"));
 </script>
 </body>
 </html>
