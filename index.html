@@ -46,9 +46,9 @@ h1{font-size:clamp(46px,7vw,88px)}h1 em{display:block;font-style:italic;color:va
 .duo .scr{transition:opacity .5s}
 .phone{width:272px;flex:none;border:7px solid #1d1d1f;outline:1px solid #6b665a80;border-radius:42px;overflow:hidden;background:#000;box-shadow:0 40px 70px -20px #0009}
 .scr{height:540px;display:flex;flex-direction:column;background:var(--b);color:var(--f);font-size:13px;line-height:1.45}
-.ph{position:relative;flex:none;height:var(--h);color:#fff}
-.ph img{position:absolute;inset:0;width:100%;height:calc(100% - 1px);object-fit:cover;object-position:var(--pos,center)}
-.ph::after{content:"";position:absolute;inset:0 0 1px;background:linear-gradient(#0006,#0000 30%,#0000 45%,#000b)}
+.ph{position:relative;flex:none;height:var(--h);color:#fff;background:#141210}
+.ph img{position:absolute;inset:0;width:100%;height:calc(100% - 2px);object-fit:cover;object-position:var(--pos,center)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(#0006,#0000 30%,#0000 45%,#000b)}
 .top{position:absolute;z-index:1;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 .top i{width:18px;height:7px;border-block:1.5px solid currentColor}
 .scr h3{position:absolute;z-index:1;left:18px;right:18px;bottom:16px;font:500 27px/1.12 var(--serif)}
@@ -127,7 +127,7 @@ input,select{font-size:17px;padding:10px 0;border:0;border-bottom:1px solid #f4f
 #msg{display:none;border:1px solid #f4f1ea33;padding:14px 16px;user-select:all}
 #st{min-height:1.5em;color:var(--gold)}
 .sticky{display:none}
-footer{padding:24px 24px 44px;text-align:center;color:var(--mute);font-size:12px;letter-spacing:.08em}
+footer{padding:0 24px 24px;text-align:center;color:var(--mute);font-size:12px;letter-spacing:.08em}
 @media(max-width:820px){
 .hero,.order,.cmp,.path,.packs,.me,.ways{grid-template-columns:1fr}
 .hero{padding:40px 0 56px;gap:0}.duo{display:none}h1{font-size:50px}.lead{margin:20px 0 28px;font-size:16px}
@@ -135,7 +135,7 @@ section{padding:72px 0}
 .col{padding:28px 0}.col+.col{padding:28px 0;border-left:0;border-top:1px solid var(--line)}
 .path,.ways{gap:28px}.packs,.me{gap:20px}.pack,.crm{padding:28px}.order{padding:32px 24px}
 .sticky{display:flex;position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;box-shadow:0 10px 30px #0007}
-footer{padding-bottom:104px}}
+}
 @media(min-width:600px) and (max-width:1023px){
 .w{padding:0 36px}section{padding:88px 0}
 .hero{grid-template-columns:1.15fr .85fr;gap:20px;padding:56px 0 64px}h1{font-size:clamp(44px,6.6vw,62px)}
@@ -207,7 +207,7 @@ button,a,summary{touch-action:manipulation}
 <div class="me"><div><p class="who" data-t="name"></p><p data-t="role"></p><div class="links"><a href="https://t.me/playerskywalker" target="_blank" rel="noopener">Telegram: @playerskywalker</a><a href="https://instagram.com/lil_umv" target="_blank" rel="noopener">Instagram: @lil_umv</a></div></div>
 <div><p data-t="a1">За 4+ года запускал банковские сервисы, интернет-магазины и приложения.</p><p data-t="a2">Делаю не только сайты: мобильные приложения, Telegram-боты, админ-панели, личные кабинеты и системы учёта на Airtable и Softr или с нуля.</p><p data-t="a3">Сначала показываю макет, потом запускаю. Объясняю простыми словами на узбекском, русском и английском.</p></div></div></div></section>
 
-<div class="w" id="order" style="padding-top:56px;padding-bottom:40px">
+<div class="w" id="order" style="padding-top:56px;padding-bottom:24px">
 <div class="order">
 <div><h2 data-t="oh"></h2><p data-t="op"></p><div class="links"><a href="https://t.me/playerskywalker" target="_blank" rel="noopener">Telegram: @playerskywalker</a><a href="https://instagram.com/lil_umv" target="_blank" rel="noopener">Instagram: @lil_umv</a></div></div>
 <form id="form">
