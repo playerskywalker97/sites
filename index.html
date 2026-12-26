@@ -14,7 +14,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0e0f'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23c5a76a' stroke-width='6'/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:wght@500;600&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:wght@500;600&family=Onest:wght@300;400;500;600&display=block" rel="stylesheet">
 <style>
 /* layout: тёмная обложка с двумя телефонами, лента примеров, цены и блоки на тонких линиях */
 :root{color-scheme:light;--night:#0e0e0f;--night2:#171716;--ivory:#f4f1ea;--paper:#fbf9f5;--ink:#141413;--mute:#6f6b62;--gold:#c6a76b;--goldink:#84682f;--line:#1414131f;
@@ -300,7 +302,7 @@ chips();
 $("#msg").style.display="none";$("#st").textContent=""}
 function duo(){$("#hero").innerHTML=screen(D[hi]);$("#hero2").innerHTML=screen(D[(hi+1)%D.length])}
 function turn(){const e=[...document.querySelectorAll(".duo .scr")];e.forEach(x=>x.style.opacity=0);setTimeout(()=>{hi=(hi+1)%D.length;duo()},500)}
-let cur=0,pos=[],auto=null,x0=null,dragged=false;
+let cur=0,pos=[],x0=null,dragged=false;
 const probe=document.createElement("div");probe.style.cssText="position:absolute;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none";document.body.append(probe);
 const view=()=>innerWidth+"x"+(probe.offsetHeight||innerHeight);let seen="";
 function show(){seen=view();const f=[...document.querySelectorAll("#reel figure")],n=f.length,u=LANGS.indexOf(l),W=$("#reel").clientWidth;
@@ -312,17 +314,15 @@ e.style.transform=`translate(${d*gap}px,${(k-sc)*278}px) scale(${sc})`;pos[i]=d}
 document.querySelectorAll("#tabs button").forEach((b,i)=>b.setAttribute("aria-selected",i===cur));
 const t=$("#tabs"),a=t.children[cur];t.scrollTo({left:a.offsetLeft-(t.clientWidth-a.offsetWidth)/2,behavior:"smooth"});
 $("#cap").innerHTML=`<b>${D[cur].k[u]}</b><span>${D[cur].s[u]}</span>`}
-const go=i=>{cur=(i+D.length)%D.length;show()},stop=()=>{clearInterval(auto);auto=0};
-const pick=i=>{stop();go(i)};
+const go=i=>{cur=(i+D.length)%D.length;show()},pick=i=>go(i);
 $("#prev").onclick=()=>pick(cur-1);$("#next").onclick=()=>pick(cur+1);
 $("#tabs").onclick=e=>{const i=[...$("#tabs").children].indexOf(e.target);if(i>=0)pick(i)};
 $("#reel").onclick=e=>{const f=e.target.closest("figure");if(f&&!dragged)pick([...$("#reel").children].indexOf(f))};
-$("#reel").onpointerdown=e=>{x0=e.clientX;dragged=false;stop()};
+$("#reel").onpointerdown=e=>{x0=e.clientX;dragged=false};
 $("#reel").onpointerup=e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40){dragged=true;pick(cur+(d<0?1:-1))}};
 $("#reel").onpointercancel=()=>x0=null;
 $("#reel").onkeydown=e=>{if(e.key==="ArrowLeft")pick(cur-1);if(e.key==="ArrowRight")pick(cur+1)};
 addEventListener("resize",()=>{if(view()!==seen)show()});
-if(!still)new IntersectionObserver(([en])=>{if(auto===0)return;clearInterval(auto);auto=en.isIntersecting?setInterval(()=>go(cur+1),4000):null},{threshold:.5}).observe($("#reel"));
 $("#kinds").onclick=e=>{const i=[...$("#kinds").children].indexOf(e.target);if(i<0)return;$("#kind").selectedIndex=i;chips();$("#kinds").children[i].focus()};
 $("#lang").onclick=()=>{l=LANGS[(LANGS.indexOf(l)+1)%LANGS.length];render()};
 $("#form").onsubmit=async e=>{e.preventDefault();const m=T[l].msg($("#biz").value,$("#kind").value);$("#msg").textContent=m;$("#msg").style.display="block";
