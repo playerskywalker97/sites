@@ -221,11 +221,11 @@ q:["dentist near me"]}};
 const ph=(img,h,brand,title,pos="center")=>`<div class="ph" style="--h:${h}px;--pos:${pos}"><img src="img/${img}.jpg" alt=""><div class="top"><span>${brand}</span><i></i></div>${title?`<h3>${title}</h3>`:""}</div>`;
 // каждый пример — своя раскладка; u = 1 для узбекского
 const D=[
-{k:["Стоматология","Stomatologiya","Dental clinic"],n:"Oq Tish",s:["Запись на свободное время","Bo‘sh vaqtga yozilish","Book a free slot"],c:["#fbfbf9","#17211f","#1d4e48","#fff"],
-h:u=>ph("dental",270,"Oq Tish",["Улыбка в надёжных руках","Tabassumingiz ishonchli qo‘llarda","Your smile in good hands"][u],"60% 40%")+
+{k:["Стоматология","Stomatologiya","Dental clinic"],n:"Tabassum Dental",s:["Запись на свободное время","Bo‘sh vaqtga yozilish","Book a free slot"],c:["#fbfbf9","#17211f","#1d4e48","#fff"],
+h:u=>ph("dental",270,"Tabassum Dental",["Улыбка в надёжных руках","Tabassumingiz ishonchli qo‘llarda","Your smile in good hands"][u],"60% 40%")+
 `<div class="pad"><span class="lbl">${["Завтра, вторник","Ertaga, seshanba","Tomorrow, Tuesday"][u]}</span><div class="slots"><span>09:30</span><span class="sel">11:00</span><span>12:30</span><span>15:00</span><span>16:30</span><span>18:00</span></div><div class="line"><span>${["Консультация","Maslahat","Consultation"][u]}</span><b>100 000</b></div><div class="act">${["Записаться на 11:00","11:00 ga yozilish","Book 11:00"][u]}</div></div>`},
-{k:["Салон красоты","Go‘zallik saloni","Beauty salon"],n:"Gul Studio",s:["Услуги, мастера и запись","Xizmatlar, ustalar va yozilish","Services, staff and booking"],c:["#1c1516","#f6ebe6","#d9b3a3","#1c1516"],
-h:u=>ph("salon",320,"Gul Studio",["Тонкая работа, спокойная атмосфера","Nozik ish, sokin muhit","Fine work, calm atmosphere"][u],"50% 70%")+
+{k:["Салон красоты","Go‘zallik saloni","Beauty salon"],n:"Nafis Studio",s:["Услуги, мастера и запись","Xizmatlar, ustalar va yozilish","Services, staff and booking"],c:["#1c1516","#f6ebe6","#d9b3a3","#1c1516"],
+h:u=>ph("salon",320,"Nafis Studio",["Тонкая работа, спокойная атмосфера","Nozik ish, sokin muhit","Fine work, calm atmosphere"][u],"50% 70%")+
 `<div class="pad"><div><div class="line"><span>${["Маникюр","Manikyur","Manicure"][u]}</span><b>150 000</b></div><div class="line"><span>${["Укладка","Soch turmaklash","Hair styling"][u]}</span><b>200 000</b></div><div class="line"><span>${["Брови","Qosh","Brows"][u]}</span><b>80 000</b></div></div><div class="act">${["Выбрать время","Vaqt tanlash","Pick a time"][u]}</div></div>`},
 {k:["Кондитерская","Qandolatxona","Bakery"],n:"Shirin Uy",s:["Каталог и заказ к дате","Katalog va sanaga buyurtma","Catalogue and order by date"],c:["#fdf9f5","#2e1d16","#6b2b2b","#fff"],
 h:u=>ph("cake2",146,"Shirin Uy",["Торты на заказ","Buyurtma tortlar","Cakes to order"][u],"50% 55%")+
